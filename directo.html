@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Directo - VarData.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">VAR<br>DATA<span>.</span></a>
+            <div class="search-bar">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" id="search-input" placeholder="Buscar jugador, equipo o liga...">
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="mercado.html">Mercado</a></li>
+                    <li><a href="resultados.html">Resultados</a></li>
+                    <li><a href="directo.html" class="active">Directo</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+            <a href="#" class="btn btn-primary" id="login-btn">ENTRAR / REGISTRO</a>
+            <button class="mobile-menu-btn" aria-label="Abrir menú">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+        </div>
+    </header>
+    <div class="mobile-nav-overlay">
+        <nav class="mobile-nav">
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="mercado.html">Mercado</a></li>
+                <li><a href="resultados.html">Resultados</a></li>
+                <li><a href="directo.html" class="active">Directo</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </div>
+    <main class="container section-padding">
+        <h1 class="section-title text-center">Dónde ver el Fútbol</h1>
+        <p class="section-subtitle text-center">Canales y plataformas que retransmiten las mejores ligas del mundo en directo.</p>
+        
+        <div class="channels-grid">
+            <!-- DAZN -->
+            <div class="channel-card">
+                <div class="status-badge"><span class="status-dot"></span> En Directo</div>
+                <div class="channel-info">
+                    <h3>DAZN</h3>
+                    <div class="channel-leagues">
+                        <span>LaLiga</span> <span>Premier League</span> <span>F1</span> <span>MotoGP</span>
+                    </div>
+                </div>
+                <a href="#" class="btn btn-primary" style="width: 100%;">Ir a la emisión</a>
+            </div>
+
+            <!-- Movistar Plus+ -->
+            <div class="channel-card">
+                <div class="status-badge"><span class="status-dot"></span> En Directo</div>
+                <div class="channel-info">
+                    <h3>Movistar Plus+</h3>
+                    <div class="channel-leagues">
+                        <span>LaLiga</span> <span>Champions League</span> <span>Europa League</span> <span>NBA</span>
+                    </div>
+                </div>
+                <a href="#" class="btn btn-primary" style="width: 100%;">Ir a la emisión</a>
+            </div>
+
+            <!-- ESPN -->
+            <div class="channel-card">
+                <div class="status-badge"><span class="status-dot"></span> En Directo</div>
+                <div class="channel-info">
+                    <h3>ESPN</h3>
+                    <div class="channel-leagues">
+                        <span>LaLiga</span> <span>Eredivisie</span> <span>MLS</span> <span>NFL</span>
+                    </div>
+                </div>
+                <a href="#" class="btn btn-primary" style="width: 100%;">Ir a la emisión</a>
+            </div>
+
+            <!-- Canal+ -->
+            <div class="channel-card">
+                <div class="status-badge"><span class="status-dot"></span> En Directo</div>
+                <div class="channel-info">
+                    <h3>Canal+</h3>
+                    <div class="channel-leagues">
+                        <span>Ligue 1</span> <span>Champions League</span> <span>Top 14</span> <span>F1</span>
+                    </div>
+                </div>
+                <a href="#" class="btn btn-primary" style="width: 100%;">Ir a la emisión</a>
+            </div>
+
+            <!-- Sky Sports -->
+            <div class="channel-card">
+                <div class="status-badge">Próximamente</div>
+                <div class="channel-info">
+                    <h3>Sky Sports</h3>
+                    <div class="channel-leagues">
+                        <span>Premier League</span> <span>Bundesliga</span> <span>Cricket</span> <span>Golf</span>
+                    </div>
+                </div>
+                <a href="#" class="btn btn-primary" style="width: 100%; opacity: 0.5; pointer-events: none;">Ver Horarios</a>
+            </div>
+
+            <!-- Amazon Prime Video -->
+            <div class="channel-card">
+                <div class="status-badge"><span class="status-dot"></span> En Directo</div>
+                <div class="channel-info">
+                    <h3>Amazon Prime</h3>
+                    <div class="channel-leagues">
+                        <span>Champions League</span> <span>Premier League</span> <span>Ligue 1</span> <span>US Open</span>
+                    </div>
+                </div>
+                <a href="#" class="btn btn-primary" style="width: 100%;">Ir a la emisión</a>
+            </div>
+
+            <!-- beIN SPORTS -->
+            <div class="channel-card">
+                <div class="status-badge"><span class="status-dot"></span> En Directo</div>
+                <div class="channel-info">
+                    <h3>beIN SPORTS</h3>
+                    <div class="channel-leagues">
+                        <span>LaLiga</span> <span>Süper Lig</span> <span>Copa Libertadores</span> <span>Ligue 1</span>
+                    </div>
+                </div>
+                <a href="#" class="btn btn-primary" style="width: 100%;">Ir a la emisión</a>
+            </div>
+
+            <!-- Paramount+ -->
+            <div class="channel-card">
+                <div class="status-badge"><span class="status-dot"></span> En Directo</div>
+                <div class="channel-info">
+                    <h3>Paramount+</h3>
+                    <div class="channel-leagues">
+                        <span>Serie A</span> <span>Champions League</span> <span>Europa League</span> <span>NWSL</span>
+                    </div>
+                </div>
+                <a href="#" class="btn btn-primary" style="width: 100%;">Ir a la emisión</a>
+            </div>
+        </div>
+    </main>    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand"><a href="index.html" class="logo">VAR<br>DATA<span>.</span></a><p>La referencia mundial en datos, estadísticas y mercado de fichajes.</p></div>
+        </div>
+    </footer>
+
+    <!-- Modal Login -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Iniciar Sesión</h2>
+            <form class="login-form">
+                <div class="form-group">
+                    <label for="username">Nombre de usuario</label>
+                    <input type="text" id="username" placeholder="Tu usuario" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" placeholder="Tu contraseña" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Entrar</button>
+            </form>
+            <div class="register-link">
+                <a href="#">¿No tienes cuenta? Regístrate</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

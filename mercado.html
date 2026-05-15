@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mercado - VarData.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Estilos específicos para la página de Mercado (Estilo Transfermarkt) */
+        .mercado-hero {
+            background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-main) 100%);
+            padding: 40px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+        }
+        
+        .mercado-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--bg-card);
+            border-radius: var(--border-radius-md);
+            overflow: hidden;
+            font-size: 0.9rem;
+        }
+        
+        .data-table th, .data-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .data-table th {
+            background-color: rgba(0, 0, 0, 0.2);
+            color: var(--text-secondary);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+        
+        .data-table tr:hover {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+        
+        .player-cell {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+        }
+        
+        .player-cell img {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            object-fit: cover;
+            background-color: var(--bg-main);
+        }
+        
+        .club-logo {
+            display: inline-block;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .fee {
+            font-weight: 800;
+            color: var(--accent-primary);
+        }
+        
+        .prob-bar-container {
+            width: 100%;
+            height: 8px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            margin-top: 5px;
+        }
+        
+        .prob-bar {
+            height: 100%;
+            background-color: var(--accent-primary);
+            border-radius: 4px;
+        }
+        
+        .prob-text {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .sidebar-list {
+            background-color: var(--bg-card);
+            border-radius: var(--border-radius-md);
+            padding: 20px;
+        }
+        
+        .sidebar-list h3 {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 10px;
+        }
+        
+        .sidebar-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .sidebar-item:last-child {
+            border-bottom: none;
+        }
+        
+        .rank {
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.1);
+            width: 30px;
+        }
+        
+        @media (max-width: 1024px) {
+            .mercado-layout { grid-template-columns: 1fr; }
+        }
+        
+        @media (max-width: 768px) {
+            .data-table { display: block; overflow-x: auto; white-space: nowrap; }
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">VAR<br>DATA<span>.</span></a>
+            <div class="search-bar">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" id="search-input" placeholder="Buscar jugador, equipo o liga...">
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="mercado.html" class="active">Mercado</a></li>
+                    <li><a href="resultados.html">Resultados</a></li>
+                    <li><a href="directo.html">Directo</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+            <a href="#" class="btn btn-primary" id="login-btn">ENTRAR / REGISTRO</a>
+            <button class="mobile-menu-btn" aria-label="Abrir menú">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+        </div>
+    </header>
+    <div class="mobile-nav-overlay">
+        <nav class="mobile-nav">
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="mercado.html" class="active">Mercado</a></li>
+                <li><a href="resultados.html">Resultados</a></li>
+                <li><a href="directo.html">Directo</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Hero de Mercado -->
+    <section class="mercado-hero">
+        <div class="container">
+            <h1 class="section-title" style="margin-bottom: 10px;">Mercado de Fichajes y Valores</h1>
+            <p class="section-subtitle" style="margin-bottom: 0;">Toda la información del mercado, traspasos confirmados, rumores y evolución de valores al estilo Transfermarkt.</p>
+        </div>
+    </section>
+
+    <!-- Contenido Principal -->
+    <main class="container mercado-layout">
+        
+        <!-- Columna Izquierda: Datos Principales -->
+        <div class="main-data">
+
+
+            <!-- Últimos Traspasos -->
+            <h2 class="section-title">Últimos Traspasos Confirmados</h2>
+            <div style="overflow-x: auto; margin-bottom: 40px;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Jugador</th>
+                            <th>Edad</th>
+                            <th>Origen</th>
+                            <th>Destino</th>
+                            <th>Coste</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="player-cell">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Picture_with_Mbapp%C3%A9_%28cropped_and_rotated%29.jpg/500px-Picture_with_Mbapp%C3%A9_%28cropped_and_rotated%29.jpg" alt="Mbappé" style="object-position: center 15%;">
+                                    <span>K. Mbappé</span>
+                                </div>
+                            </td>
+                            <td>25</td>
+                            <td><span class="club-logo">FR</span> PSG</td>
+                            <td><span class="club-logo">ES</span> R. Madrid</td>
+                            <td class="fee">Libre</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="player-cell">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/1_declan_rice_arsenal_2025_%28cropped%29.jpg/500px-1_declan_rice_arsenal_2025_%28cropped%29.jpg" alt="Declan Rice" style="object-position: center 10%;">
+                                    <span>D. Rice</span>
+                                </div>
+                            </td>
+                            <td>24</td>
+                            <td><span class="club-logo">GR</span> West Ham</td>
+                            <td><span class="club-logo">GR</span> Arsenal</td>
+                            <td class="fee">116,60 mill. €</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="player-cell">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Moises_Caicedo_2022_%28cropped%29.jpg/500px-Moises_Caicedo_2022_%28cropped%29.jpg" alt="Caicedo" style="object-position: center 10%;">
+                                    <span>M. Caicedo</span>
+                                </div>
+                            </td>
+                            <td>21</td>
+                            <td><span class="club-logo">GR</span> Brighton</td>
+                            <td><span class="club-logo">GR</span> Chelsea</td>
+                            <td class="fee">116,00 mill. €</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="player-cell">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/25th_Laureus_World_Sports_Awards_-_Red_Carpet_-_Jude_Bellingham_-_240422_190551-2_%28cropped%29.jpg/500px-25th_Laureus_World_Sports_Awards_-_Red_Carpet_-_Jude_Bellingham_-_240422_190551-2_%28cropped%29.jpg" alt="Bellingham" style="object-position: center 10%;">
+                                    <span>J. Bellingham</span>
+                                </div>
+                            </td>
+                            <td>20</td>
+                            <td><span class="club-logo">DE</span> B. Dortmund</td>
+                            <td><span class="club-logo">ES</span> R. Madrid</td>
+                            <td class="fee">103,00 mill. €</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="player-cell">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Harry_Kane_on_October_10%2C_2023.jpg/500px-Harry_Kane_on_October_10%2C_2023.jpg" alt="Kane" style="object-position: center 10%;">
+                                    <span>H. Kane</span>
+                                </div>
+                            </td>
+                            <td>30</td>
+                            <td><span class="club-logo">GR</span> Tottenham</td>
+                            <td><span class="club-logo">DE</span> Bayern Múnich</td>
+                            <td class="fee">95,00 mill. €</td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <div class="player-cell">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Dominik_Szoboszlai_04012026_%281%29.jpg/500px-Dominik_Szoboszlai_04012026_%281%29.jpg" alt="Szoboszlai" style="object-position: center 10%;">
+                                    <span>D. Szoboszlai</span>
+                                </div>
+                            </td>
+                            <td>23</td>
+                            <td><span class="club-logo">DE</span> RB Leipzig</td>
+                            <td><span class="club-logo">GR</span> Liverpool</td>
+                            <td class="fee">70,00 mill. €</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="player-cell">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Norway_Italy_-_June_2025_B_03.jpg/500px-Norway_Italy_-_June_2025_B_03.jpg" alt="Tonali" style="object-position: center 10%;">
+                                    <span>S. Tonali</span>
+                                </div>
+                            </td>
+                            <td>23</td>
+                            <td><span class="club-logo">IT</span> AC Milan</td>
+                            <td><span class="club-logo">GR</span> Newcastle</td>
+                            <td class="fee">64,00 mill. €</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Rumores -->
+            <h2 class="section-title">Rumores y Probabilidades</h2>
+            <div style="overflow-x: auto;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Jugador</th>
+                            <th>Interesado</th>
+                            <th>Probabilidad</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="player-cell">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Alphonso_Davies_in_2022.jpg/500px-Alphonso_Davies_in_2022.jpg" alt="Davies" style="object-position: center 10%;">
+                                    <span>A. Davies</span>
+                                </div>
+                            </td>
+                            <td><span class="club-logo">ES</span> R. Madrid</td>
+                            <td>
+                                <div class="prob-text"><span>Alta</span><span>85%</span></div>
+                                <div class="prob-bar-container"><div class="prob-bar" style="width: 85%;"></div></div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="player-cell">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/FC_Red_Bull_Salzburg_gegen_CF_Barcelona_%28Testspiel_4._August_2021%29_45_%28cropped%29.jpg/500px-FC_Red_Bull_Salzburg_gegen_CF_Barcelona_%28Testspiel_4._August_2021%29_45_%28cropped%29.jpg" alt="Araujo" style="object-position: center 10%;">
+                                    <span>R. Araujo</span>
+                                </div>
+                            </td>
+                            <td><span class="club-logo">DE</span> Bayern Múnich</td>
+                            <td>
+                                <div class="prob-text"><span>Media</span><span>45%</span></div>
+                                <div class="prob-bar-container"><div class="prob-bar" style="width: 45%; background-color: #eab308;"></div></div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="player-cell">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Florian_Wirtz%2C_2022-07-31%2C_Saisoner%C3%B6ffnung_Bayer_04%2C_Leverkusen_%281%29_%28cropped%29.jpg/500px-Florian_Wirtz%2C_2022-07-31%2C_Saisoner%C3%B6ffnung_Bayer_04%2C_Leverkusen_%281%29_%28cropped%29.jpg" alt="Wirtz" style="object-position: center 10%;">
+                                    <span>F. Wirtz</span>
+                                </div>
+                            </td>
+                            <td><span class="club-logo">GR</span> Man City</td>
+                            <td>
+                                <div class="prob-text"><span>Baja</span><span>20%</span></div>
+                                <div class="prob-bar-container"><div class="prob-bar" style="width: 20%; background-color: var(--danger);"></div></div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+        <!-- Columna Derecha: Sidebar -->
+        <aside class="sidebar">
+            
+            <div class="sidebar-list" style="margin-bottom: 30px;">
+                <h3>Jugadores Más Valiosos</h3>
+                
+                <div class="sidebar-item">
+                    <span class="rank">1</span>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 700;">J. Bellingham</div>
+                        <div style="font-size: 0.8rem; color: var(--text-secondary);">Real Madrid</div>
+                    </div>
+                    <div class="fee">180M €</div>
+                </div>
+                
+                <div class="sidebar-item">
+                    <span class="rank">2</span>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 700;">E. Haaland</div>
+                        <div style="font-size: 0.8rem; color: var(--text-secondary);">Man City</div>
+                    </div>
+                    <div class="fee">180M €</div>
+                </div>
+                
+                <div class="sidebar-item">
+                    <span class="rank">3</span>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 700;">K. Mbappé</div>
+                        <div style="font-size: 0.8rem; color: var(--text-secondary);">Real Madrid</div>
+                    </div>
+                    <div class="fee">180M €</div>
+                </div>
+                
+                <div class="sidebar-item">
+                    <span class="rank">4</span>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 700;">Vini Jr.</div>
+                        <div style="font-size: 0.8rem; color: var(--text-secondary);">Real Madrid</div>
+                    </div>
+                    <div class="fee">150M €</div>
+                </div>
+                
+                <div class="sidebar-item">
+                    <span class="rank">5</span>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 700;">B. Saka</div>
+                        <div style="font-size: 0.8rem; color: var(--text-secondary);">Arsenal</div>
+                    </div>
+                    <div class="fee">130M €</div>
+                </div>
+                
+                <a href="#" class="btn" style="width: 100%; text-align: center; margin-top: 15px; border: 1px solid rgba(255,255,255,0.1);">Ver ranking completo</a>
+            </div>
+
+            <div class="sidebar-list">
+                <h3>Agencias más valiosas</h3>
+                <div class="sidebar-item">
+                    <div>
+                        <div style="font-weight: 700;">Gestifute</div>
+                        <div style="font-size: 0.8rem; color: var(--text-secondary);">137 Jugadores</div>
+                    </div>
+                    <div class="fee">1.250M €</div>
+                </div>
+                <div class="sidebar-item">
+                    <div>
+                        <div style="font-weight: 700;">Wasserman</div>
+                        <div style="font-size: 0.8rem; color: var(--text-secondary);">105 Jugadores</div>
+                    </div>
+                    <div class="fee">980M €</div>
+                </div>
+                <div class="sidebar-item">
+                    <div>
+                        <div style="font-weight: 700;">CAA Stellar</div>
+                        <div style="font-size: 0.8rem; color: var(--text-secondary);">84 Jugadores</div>
+                    </div>
+                    <div class="fee">850M €</div>
+                </div>
+            </div>
+
+        </aside>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand"><a href="index.html" class="logo">VAR<br>DATA<span>.</span></a><p>La referencia mundial en datos, estadísticas y mercado de fichajes.</p></div>
+        </div>
+    </footer>
+
+    <!-- Modal Login -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Iniciar Sesión</h2>
+            <form class="login-form">
+                <div class="form-group">
+                    <label for="username">Nombre de usuario</label>
+                    <input type="text" id="username" placeholder="Tu usuario" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" placeholder="Tu contraseña" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Entrar</button>
+            </form>
+            <div class="register-link">
+                <a href="#">¿No tienes cuenta? Regístrate</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

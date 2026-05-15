@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados - VarData.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">VAR<br>DATA<span>.</span></a>
+            <div class="search-bar">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" id="search-input" placeholder="Buscar jugador, equipo o liga...">
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="mercado.html">Mercado</a></li>
+                    <li><a href="resultados.html" class="active">Resultados</a></li>
+                    <li><a href="directo.html">Directo</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+            <a href="#" class="btn btn-primary" id="login-btn">ENTRAR / REGISTRO</a>
+            <button class="mobile-menu-btn" aria-label="Abrir menú">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+        </div>
+    </header>
+    <div class="mobile-nav-overlay">
+        <nav class="mobile-nav">
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="mercado.html">Mercado</a></li>
+                <li><a href="resultados.html" class="active">Resultados</a></li>
+                <li><a href="directo.html">Directo</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </div>
+    <main class="container section-padding">
+        <h1 class="section-title text-center">Resultados de las Ligas</h1>
+        <p class="section-subtitle text-center">Marcadores finales de las principales competiciones europeas.</p>
+        
+        <div class="results-container">
+            <!-- Premier League -->
+            <div class="league-panel">
+                <h2>Premier League</h2>
+                <div class="results-list">
+                    <div class="result-item">
+                        <span class="result-team home">Man City</span>
+                        <span class="result-score">2 - 0</span>
+                        <span class="result-team away">Arsenal</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-team home">Liverpool</span>
+                        <span class="result-score">1 - 1</span>
+                        <span class="result-team away">Chelsea</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-team home">Man Utd</span>
+                        <span class="result-score">3 - 2</span>
+                        <span class="result-team away">Spurs</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-team home">Aston Villa</span>
+                        <span class="result-score">1 - 2</span>
+                        <span class="result-team away">Newcastle</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-team home">Everton</span>
+                        <span class="result-score">0 - 0</span>
+                        <span class="result-team away">Brighton</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-team home">West Ham</span>
+                        <span class="result-score">2 - 1</span>
+                        <span class="result-team away">Wolves</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-team home">Fulham</span>
+                        <span class="result-score">1 - 1</span>
+                        <span class="result-team away">Crystal Palace</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-team home">Bournemouth</span>
+                        <span class="result-score">2 - 2</span>
+                        <span class="result-team away">Brighton</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-team home">Spurs</span>
+                        <span class="result-score">3 - 0</span>
+                        <span class="result-team away">Luton</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LaLiga -->
+            <div class="league-panel">
+                <h2>LaLiga</h2>
+                <div class="results-list">
+                    <div class="result-item">
+                        <span class="result-team home">Real Madrid</span>
+                        <span class="result-score">4 - 1</span>
+                        <span class="result-team away">Sevilla</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-team home">Barcelona</span>
+                        <span class="result-score">2 - 0</span>
+                        <span class="result-team away">Atlético</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-team home">R. Sociedad</span>
+                        <span class="result-score">1 - 0</span>
+                        <span class="result-team away">Athletic</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-team home">Villarreal</span>
+                        <span class="result-score">2 - 2</span>
+                        <span class="result-team away">Valencia</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-team home">Betis</span>
+                        <span class="result-score">1 - 0</span>
+                        <span class="result-team away">Getafe</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-team home">Girona</span>
+                        <span class="result-score">3 - 1</span>
+                        <span class="result-team away">Osasuna</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-team home">Mallorca</span>
+                        <span class="result-score">0 - 0</span>
+                        <span class="result-team away">Alavés</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-team home">Granada</span>
+                        <span class="result-score">1 - 2</span>
+                        <span class="result-team away">Celta</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-team home">Las Palmas</span>
+                        <span class="result-score">1 - 1</span>
+                        <span class="result-team away">Rayo</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bundesliga -->
+            <div class="league-panel">
+                <h2>Bundesliga</h2>
+                <div class="results-list">
+                    <div class="result-item">
+                        <span class="result-team home">Bayern</span>
+                        <span class="result-score">3 - 0</span>
+                        <span class="result-team away">Dortmund</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-team home">Leverkusen</span>
+                        <span class="result-score">2 - 2</span>
+                        <span class="result-team away">Leipzig</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-team home">Frankfurt</span>
+                        <span class="result-score">1 - 2</span>
+                        <span class="result-team away">Stuttgart</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-team home">Wolfsburg</span>
+                        <span class="result-score">1 - 1</span>
+                        <span class="result-team away">Werder</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-team home">Gladbach</span>
+                        <span class="result-score">0 - 2</span>
+                        <span class="result-team away">Freiburg</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-team home">Union Berlin</span>
+                        <span class="result-score">1 - 0</span>
+                        <span class="result-team away">Mainz</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-team home">Hoffenheim</span>
+                        <span class="result-score">2 - 3</span>
+                        <span class="result-team away">Augsburg</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-team home">Heidenheim</span>
+                        <span class="result-score">1 - 1</span>
+                        <span class="result-team away">Bochum</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-team home">Darmstadt</span>
+                        <span class="result-score">0 - 1</span>
+                        <span class="result-team away">Koln</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ligue 1 -->
+            <div class="league-panel">
+                <h2>Ligue 1</h2>
+                <div class="results-list">
+                    <div class="result-item">
+                        <span class="result-team home">PSG</span>
+                        <span class="result-score">4 - 0</span>
+                        <span class="result-team away">Marseille</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-team home">Lyon</span>
+                        <span class="result-score">1 - 1</span>
+                        <span class="result-team away">Monaco</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-team home">Lille</span>
+                        <span class="result-score">2 - 1</span>
+                        <span class="result-team away">Rennes</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-team home">Nice</span>
+                        <span class="result-score">1 - 0</span>
+                        <span class="result-team away">Lens</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-team home">Reims</span>
+                        <span class="result-score">2 - 3</span>
+                        <span class="result-team away">Brest</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-team home">Strasbourg</span>
+                        <span class="result-score">1 - 1</span>
+                        <span class="result-team away">Nantes</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-team home">Toulouse</span>
+                        <span class="result-score">2 - 2</span>
+                        <span class="result-team away">Montpellier</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-team home">Lorient</span>
+                        <span class="result-score">1 - 0</span>
+                        <span class="result-team away">Clermont</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-team home">Metz</span>
+                        <span class="result-score">1 - 2</span>
+                        <span class="result-team away">Le Havre</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand"><a href="index.html" class="logo">VAR<br>DATA<span>.</span></a><p>La referencia mundial en datos, estadísticas y mercado de fichajes.</p></div>
+        </div>
+    </footer>
+
+    <!-- Modal Login -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Iniciar Sesión</h2>
+            <form class="login-form">
+                <div class="form-group">
+                    <label for="username">Nombre de usuario</label>
+                    <input type="text" id="username" placeholder="Tu usuario" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" placeholder="Tu contraseña" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Entrar</button>
+            </form>
+            <div class="register-link">
+                <a href="#">¿No tienes cuenta? Regístrate</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

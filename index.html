@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VarData. - El mercado de fichajes y resultados</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                VAR<br>DATA<span>.</span>
+            </a>
+            
+            <div class="search-bar">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" id="search-input" placeholder="Buscar jugador, equipo o liga...">
+            </div>
+
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html" class="active">Inicio</a></li>
+                    <li><a href="mercado.html">Mercado</a></li>
+                    <li><a href="resultados.html">Resultados</a></li>
+                    <li><a href="directo.html">Directo</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <a href="#" class="btn btn-primary" id="login-btn">ENTRAR / REGISTRO</a>
+
+            <button class="mobile-menu-btn" aria-label="Abrir menú">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Overlay -->
+    <div class="mobile-nav-overlay">
+        <nav class="mobile-nav">
+            <ul>
+                <li><a href="index.html" class="active">Inicio</a></li>
+                <li><a href="mercado.html">Mercado</a></li>
+                <li><a href="resultados.html">Resultados</a></li>
+                <li><a href="directo.html">Directo</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <h1>EL MERCADO ESTÁ CALIENTE: MBAPPÉ CONFIRMA SU CONTRATO HASTA 2029.</h1>
+                <p>Conoce todos los detalles del acuerdo histórico y el nuevo valor de mercado del delantero francés.</p>
+                <a href="mercado.html" class="btn btn-primary btn-large">VER DETALLES</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Area -->
+    <main class="container main-grid">
+        
+        <!-- Left Column: Últimos Movimientos -->
+        <section class="left-col">
+            <h2 class="section-title">ÚLTIMOS MOVIMIENTOS</h2>
+            
+            <!-- Promo Banner -->
+            <div class="promo-banner" style="background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(239, 68, 68, 0.02) 100%); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: var(--border-radius-md); padding: 20px; margin-bottom: 30px; display: flex; flex-wrap: wrap; gap: 15px; justify-content: space-between; align-items: center;">
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <div style="background: var(--danger); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; flex-shrink: 0;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"></circle><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"></path></svg>
+                    </div>
+                    <div>
+                        <h3 style="color: var(--text-primary); margin-bottom: 3px; font-size: 1.1rem; text-transform: uppercase;">PARTIDOS EN DIRECTO</h3>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Sigue el minuto a minuto de los mejores encuentros de la jornada.</p>
+                    </div>
+                </div>
+                <a href="directo.html" class="btn" style="background-color: var(--danger); color: white; white-space: nowrap;">IR A DIRECTOS</a>
+            </div>
+
+            <div class="cards-grid">
+                
+                <!-- Card 1 -->
+                <div class="player-card">
+                    <div class="player-image">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Picture_with_Mbapp%C3%A9_%28cropped_and_rotated%29.jpg/500px-Picture_with_Mbapp%C3%A9_%28cropped_and_rotated%29.jpg" alt="Kylian Mbappé" style="object-position: center 15%;">
+                    </div>
+                    <div class="badge">CONTRATO<br>HASTA: 2029</div>
+                    <div class="card-info">
+                        <div class="player-header">
+                            <h3>Kylian Mbappé</h3>
+                            <svg class="icon-up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c6ff00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                        </div>
+                        <div class="team-info">
+                            <img src="https://tmssl.akamaized.net/images/wappen/head/418.png" class="team-icon-img" alt="Real Madrid"> Real Madrid
+                        </div>
+                        <div class="value">90.000.000 €</div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="player-card">
+                    <div class="player-image">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Erling_Haaland_June_2025.jpg/500px-Erling_Haaland_June_2025.jpg" alt="Haaland" style="object-position: center 10%;">
+                    </div>
+                    <div class="badge">CONTRATO<br>HASTA: 2029</div>
+                    <div class="card-info">
+                        <div class="player-header">
+                            <h3>Haaland</h3>
+                            <svg class="icon-up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c6ff00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                        </div>
+                        <div class="team-info">
+                            <img src="https://tmssl.akamaized.net/images/wappen/head/281.png" class="team-icon-img" alt="Manchester City"> Manchester City
+                        </div>
+                        <div class="value">90.000.000 €</div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="player-card">
+                    <div class="player-image">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/25th_Laureus_World_Sports_Awards_-_Red_Carpet_-_Jude_Bellingham_-_240422_190551-2_%28cropped%29.jpg/500px-25th_Laureus_World_Sports_Awards_-_Red_Carpet_-_Jude_Bellingham_-_240422_190551-2_%28cropped%29.jpg" alt="Bellingham" style="object-position: center 10%;">
+                    </div>
+                    <div class="badge">CONTRATO<br>HASTA: 2029</div>
+                    <div class="card-info">
+                        <div class="player-header">
+                            <h3>Bellingham</h3>
+                            <svg class="icon-up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c6ff00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                        </div>
+                        <div class="team-info">
+                            <img src="https://tmssl.akamaized.net/images/wappen/head/418.png" class="team-icon-img" alt="Real Madrid"> Real Madrid
+                        </div>
+                        <div class="value">15.000.000 €</div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="player-card">
+                    <div class="player-image">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/4/4a/Ousmane_Demb%C3%A9l%C3%A9_2018_%28cropped%29.jpg" alt="Dembélé" style="object-position: center 10%;">
+                    </div>
+                    <div class="badge badge-red">CONTRATO<br>HASTA: 2028</div>
+                    <div class="card-info">
+                        <div class="player-header">
+                            <h3>Dembélé</h3>
+                            <svg class="icon-down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="7" x2="17" y2="17"></line><polyline points="17 7 17 17 7 17"></polyline></svg>
+                        </div>
+                        <div class="team-info">
+                            <img src="https://tmssl.akamaized.net/images/wappen/head/583.png" class="team-icon-img" alt="Paris SG"> Paris SG
+                        </div>
+                        <div class="value value-red">60.000.000 €</div>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="player-card">
+                    <div class="player-image">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Lamine_Yamal_in_2025.jpg/500px-Lamine_Yamal_in_2025.jpg" alt="Lamine Yamal" style="object-position: center 10%;">
+                    </div>
+                    <div class="badge">CONTRATO<br>HASTA: 2026</div>
+                    <div class="card-info">
+                        <div class="player-header">
+                            <h3>Lamine Yamal</h3>
+                            <svg class="icon-up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c6ff00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                        </div>
+                        <div class="team-info">
+                            <img src="https://tmssl.akamaized.net/images/wappen/head/131.png" class="team-icon-img" alt="FC Barcelona"> FC Barcelona
+                        </div>
+                        <div class="value">90.000.000 €</div>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="player-card">
+                    <div class="player-image">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Doue_asse_psg_2425.png/500px-Doue_asse_psg_2425.png" alt="Désiré Doué" style="object-position: center 10%;">
+                    </div>
+                    <div class="badge">CONTRATO<br>HASTA: 2029</div>
+                    <div class="card-info">
+                        <div class="player-header">
+                            <h3>Désiré Doué</h3>
+                            <svg class="icon-up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c6ff00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                        </div>
+                        <div class="team-info">
+                            <img src="https://tmssl.akamaized.net/images/wappen/head/583.png" class="team-icon-img" alt="Paris SG"> Paris SG
+                        </div>
+                        <div class="value">40.000.000 €</div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Right Column: Partidos & Subidas -->
+        <aside class="right-col">
+            
+            <!-- Partidos de Hoy -->
+            <div class="panel list-panel">
+                <h3 class="panel-title">CHAMPIONS 25/26 - ÚLTIMOS RESULTADOS</h3>
+                <div class="panel-content">
+                    <div class="match-time">Rondas Eliminatorias</div>
+                    <ul class="match-list">
+                        <li class="match-item">
+                            <div class="team"><img src="https://tmssl.akamaized.net/images/wappen/head/13.png" class="team-icon-img" alt="Atl. Madrid"> Atl. Madrid</div>
+                            <div class="score" style="text-align: center; line-height: 1.2;">3 - 2<br><span style="font-size: 0.65rem; color: var(--text-secondary); font-weight: 500;">(Global)</span></div>
+                            <div class="team" style="justify-content: flex-end;">FCB <img src="https://tmssl.akamaized.net/images/wappen/head/131.png" class="team-icon-img" alt="FC Barcelona"></div>
+                        </li>
+                        <li class="match-item">
+                            <div class="team"><img src="https://tmssl.akamaized.net/images/wappen/head/281.png" class="team-icon-img" alt="Man City"> Man City</div>
+                            <div class="score" style="text-align: center; line-height: 1.2;">4 - 3<br><span style="font-size: 0.65rem; color: var(--text-secondary); font-weight: 500;">(Global)</span></div>
+                            <div class="team" style="justify-content: flex-end;">R. Madrid <img src="https://tmssl.akamaized.net/images/wappen/head/418.png" class="team-icon-img" alt="Real Madrid"></div>
+                        </li>
+                        <li class="match-item">
+                            <div class="team"><img src="https://tmssl.akamaized.net/images/wappen/head/46.png" class="team-icon-img" alt="Inter"> Inter</div>
+                            <div class="score" style="text-align: center; line-height: 1.2;">1 - 2<br><span style="font-size: 0.65rem; color: var(--text-secondary); font-weight: 500;">(Global)</span></div>
+                            <div class="team" style="justify-content: flex-end;">PSG <img src="https://tmssl.akamaized.net/images/wappen/head/583.png" class="team-icon-img" alt="PSG"></div>
+                        </li>
+                        <li class="match-item">
+                            <div class="team"><img src="https://tmssl.akamaized.net/images/wappen/head/418.png" class="team-icon-img" alt="Real Madrid"> R. Madrid</div>
+                            <div class="score" style="text-align: center; line-height: 1.2;">3 - 4<br><span style="font-size: 0.65rem; color: var(--text-secondary); font-weight: 500;">(Global)</span></div>
+                            <div class="team" style="justify-content: flex-end;">Bayern <img src="https://tmssl.akamaized.net/images/wappen/head/27.png" class="team-icon-img" alt="Bayern"></div>
+                        </li>
+                        <li class="match-item">
+                            <div class="team"><img src="https://tmssl.akamaized.net/images/wappen/head/583.png" class="team-icon-img" alt="PSG"> PSG</div>
+                            <div class="score" style="text-align: center; line-height: 1.2;">5 - 6<br><span style="font-size: 0.65rem; color: var(--text-secondary); font-weight: 500;">(Global)</span></div>
+                            <div class="team" style="justify-content: flex-end;">Bayern <img src="https://tmssl.akamaized.net/images/wappen/head/27.png" class="team-icon-img" alt="Bayern"></div>
+                        </li>
+                        <li class="match-item">
+                            <div class="team"><img src="https://tmssl.akamaized.net/images/wappen/head/13.png" class="team-icon-img" alt="Atl. Madrid"> Atl. Madrid</div>
+                            <div class="score" style="text-align: center; line-height: 1.2;">1 - 2<br><span style="font-size: 0.65rem; color: var(--text-secondary); font-weight: 500;">(Global)</span></div>
+                            <div class="team" style="justify-content: flex-end;">Arsenal <img src="https://tmssl.akamaized.net/images/wappen/head/11.png" class="team-icon-img" alt="Arsenal"></div>
+                        </li>
+                        <li class="match-item" style="background: rgba(198, 255, 0, 0.05); border-radius: 8px; padding: 10px; border-bottom: none;">
+                            <div class="team"><img src="https://tmssl.akamaized.net/images/wappen/head/583.png" class="team-icon-img" alt="PSG"> PSG</div>
+                            <div class="score" style="text-align: center; color: var(--accent-primary); font-size: 1rem; line-height: 1.2; padding: 0 10px;">FINAL<br><span style="font-size: 0.75rem; font-weight: 500; color: white; white-space:nowrap;">30 de Mayo</span></div>
+                            <div class="team" style="justify-content: flex-end;">Arsenal <img src="https://tmssl.akamaized.net/images/wappen/head/11.png" class="team-icon-img" alt="Arsenal"></div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Top Subidas de Valor -->
+            <div class="panel list-panel">
+                <h3 class="panel-title">TOP SUBIDAS DE VALOR</h3>
+                <div class="panel-content">
+                    <ul class="value-list">
+                        <li class="value-item">
+                            <div class="player-info">
+                                <h4>Kylian Mbappé</h4>
+                                <span class="percentage">+12.5%</span>
+                            </div>
+                            <div class="value-change">+20.000.000 €</div>
+                        </li>
+                        <li class="value-item">
+                            <div class="player-info">
+                                <h4>Jude Bellingham</h4>
+                                <span class="percentage">+20.0%</span>
+                            </div>
+                            <div class="value-change">+30.000.000 €</div>
+                        </li>
+                        <li class="value-item">
+                            <div class="player-info">
+                                <h4>Vitinha</h4>
+                                <span class="percentage">+22.2%</span>
+                            </div>
+                            <div class="value-change">+20.000.000 €</div>
+                        </li>
+                        <li class="value-item">
+                            <div class="player-info">
+                                <h4>Ousmane Dembélé</h4>
+                                <span class="percentage">+20.0%</span>
+                            </div>
+                            <div class="value-change">+10.000.000 €</div>
+                        </li>
+                        <li class="value-item">
+                            <div class="player-info">
+                                <h4>Désiré Doué</h4>
+                                <span class="percentage">+50.0%</span>
+                            </div>
+                            <div class="value-change">+20.000.000 €</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </aside>
+    </main>
+
+    <!-- Value Proposition Section -->
+    <section class="value-prop section-padding">
+        <div class="container">
+            <h2 class="section-title text-center">EL JUEGO CAMBIA, NOSOTROS TE LO CONTAMOS</h2>
+            <p class="section-subtitle text-center">La plataforma definitiva para analistas, aficionados y profesionales del deporte rey.</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                    </div>
+                    <h3>Datos en Tiempo Real</h3>
+                    <p>Accede a estadísticas actualizadas al segundo de todas las ligas mayores europeas e internacionales.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-6M6 20V10M18 20V4"></path></svg>
+                    </div>
+                    <h3>Análisis de Mercado</h3>
+                    <p>Sigue la fluctuación del valor de tus jugadores favoritos con nuestra IA de valoración predictiva.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                    </div>
+                    <h3>Comunidad Exclusiva</h3>
+                    <p>Únete a miles de expertos y debate sobre los próximos grandes movimientos del mercado de fichajes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section class="about-us section-padding bg-darker" style="border-top: 1px solid rgba(255, 255, 255, 0.05); border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+        <div class="container">
+            <h2 class="section-title text-center">QUIÉNES SOMOS</h2>
+            <div class="about-content" style="max-width: 800px; margin: 0 auto; text-align: center; color: var(--text-secondary); font-size: 1.1rem; line-height: 1.8;">
+                <p style="margin-bottom: 20px;"><strong>VarData.</strong> nació de la pasión por el fútbol y la necesidad de contar con datos precisos en el complejo mercado de fichajes. Somos un equipo internacional de analistas de datos, ingenieros y expertos en fútbol dedicados a llevar la máxima transparencia y la inteligencia artificial al deporte rey.</p>
+                <p>Nuestra misión es democratizar el acceso a la información que utilizan los grandes clubes, ofreciendo herramientas de nivel profesional tanto para aficionados apasionados como para directores deportivos. Monitoreamos constantemente miles de variables para ofrecerte las valoraciones más precisas y actualizadas del mercado en tiempo real.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof Section -->
+    <section class="social-proof section-padding bg-darker">
+        <div class="container">
+            <h2 class="section-title text-center">CONFÍAN EN NOSOTROS</h2>
+            
+            <div class="partners-grid">
+                <div class="partner-logo">Agencia EFE</div>
+                <div class="partner-logo">Marca TV</div>
+                <div class="partner-logo">Sky Sports</div>
+                <div class="partner-logo">Opta Data</div>
+                <div class="partner-logo">FIFA Analytics</div>
+            </div>
+
+            <div class="testimonials-slider">
+                <div class="testimonial">
+                    <p class="quote">"VarData ha revolucionado la forma en que nuestro equipo de scouting analiza el mercado sudamericano. La precisión de los valores es inigualable."</p>
+                    <div class="author">
+                        <strong>Carlos Mendes</strong>
+                        <span>Director Deportivo, Club Premier</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    VAR<br>DATA<span>.</span>
+                </a>
+                <p>La referencia mundial en datos, estadísticas y mercado de fichajes.</p>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Secciones</h4>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="mercado.html">Mercado</a></li>
+                    <li><a href="resultados.html">Resultados</a></li>
+                    <li><a href="directo.html">Directo en vivo</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Empresa</h4>
+                <ul>
+                    <li><a href="#">Sobre nosotros</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                    <li><a href="#">Términos legales</a></li>
+                    <li><a href="#">Política de privacidad</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-social">
+                <h4>Síguenos</h4>
+                <div class="social-icons">
+                    <a href="#" aria-label="Twitter">𝕏</a>
+                    <a href="#" aria-label="Instagram">IG</a>
+                    <a href="#" aria-label="YouTube">YT</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 VarData. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Login -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Iniciar Sesión</h2>
+            <form class="login-form">
+                <div class="form-group">
+                    <label for="username">Nombre de usuario</label>
+                    <input type="text" id="username" placeholder="Tu usuario" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" placeholder="Tu contraseña" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Entrar</button>
+            </form>
+            <div class="register-link">
+                <a href="#">¿No tienes cuenta? Regístrate</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
